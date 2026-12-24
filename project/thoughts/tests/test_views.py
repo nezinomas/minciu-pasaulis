@@ -79,10 +79,10 @@ class CategoryViewTest(TestCase):
 
     def test_category_view_ordering_then_category_has_no_childs_different_date(self):
         c = factories.CategoryFactory(title='C')
-        with time_machine.travel('2001-1-1'):
+        with time_machine.travel('2001-01-01'):
             factories.ThoughtFactory(thought='w', category=c)
 
-        with time_machine.travel('2000-1-1'):
+        with time_machine.travel('2000-01-01'):
             factories.ThoughtFactory(thought='a', category=c)
 
         url = reverse('thoughts:category', kwargs={'category': 'c'})
